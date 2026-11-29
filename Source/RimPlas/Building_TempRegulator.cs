@@ -43,7 +43,7 @@ public class Building_TempRegulator : Building_TempControl
         }
     }
 
-    public void ToggleUseBoost(bool flag)
+    private void ToggleUseBoost(bool flag)
     {
         UseBoost = !flag;
     }
@@ -72,8 +72,16 @@ public class Building_TempRegulator : Building_TempControl
         {
             if (!coolercell.Impassable(Map))
             {
-                var numheat = ambientTemperature < 20f ? 1f :
-                    ambientTemperature <= 120f ? Mathf.InverseLerp(120f, 20f, ambientTemperature) : 0f;
+                float numheat;
+                if (ambientTemperature < 20f)
+                {
+                    numheat = 1f;
+                }
+                else
+                {
+                    numheat = ambientTemperature <= 120f ? Mathf.InverseLerp(120f, 20f, ambientTemperature) : 0f;
+                }
+
                 var energyLimit = compTempControl.Props.energyPerSecond * numheat * 4.16666651f * boost;
                 var tempdelta = GenTemperature.ControlTemperatureTempChange(coolercell, Map, energyLimit,
                     compTempControl.targetTemperature);

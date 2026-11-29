@@ -3,7 +3,7 @@ using Verse;
 
 namespace RimPlas;
 
-public class RPWindTurbine_Utility
+public static class RPWindTurbine_Utility
 {
     internal static IEnumerable<IntVec3> CalculateWindCells(IntVec3 center, Rot4 rot, IntVec2 size)
     {

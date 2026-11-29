@@ -55,14 +55,11 @@ public class CompRPHospBed : ThingComp
         }
 
         var patient3 = OccupiedByPawnWithRec(Occupant);
-        if (patient3 != null)
-        {
-            patient3.needs.joy.CurLevel += Props.RecPerHour / 4f;
-        }
+        patient3?.needs.joy.CurLevel += Props.RecPerHour / 4f;
     }
 
 
-    private Pawn OccupiedBy(Thing bed)
+    private static Pawn OccupiedBy(Thing bed)
     {
         Pawn p = null;
         if (bed is { Spawned: true } and Building_Bed buildingBed)
@@ -73,7 +70,7 @@ public class CompRPHospBed : ThingComp
         return p;
     }
 
-    private Pawn OccupiedByPawnWithMentalState(Pawn p)
+    private static Pawn OccupiedByPawnWithMentalState(Pawn p)
     {
         if (p != null && !p.mindState.mentalStateHandler.InMentalState)
         {
@@ -83,7 +80,7 @@ public class CompRPHospBed : ThingComp
         return p;
     }
 
-    private Pawn OccupiedByPawnWithRec(Pawn p)
+    private static Pawn OccupiedByPawnWithRec(Pawn p)
     {
         if (p == null)
         {
@@ -107,7 +104,7 @@ public class CompRPHospBed : ThingComp
         return p;
     }
 
-    private Pawn OccupiedByPawnInPain(Pawn p)
+    private static Pawn OccupiedByPawnInPain(Pawn p)
     {
         if (p != null && p.health.hediffSet.PainTotal <= 0.1f)
         {

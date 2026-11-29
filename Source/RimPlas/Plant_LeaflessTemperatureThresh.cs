@@ -6,7 +6,7 @@ namespace RimPlas;
 
 [HarmonyPatch(typeof(Plant), "LeaflessTemperatureThresh", MethodType.Getter)]
 [HarmonyPriority(800)]
-public class Plant_LeaflessTemperatureThresh
+public static class Plant_LeaflessTemperatureThresh
 {
     public static bool Prefix(ref Plant __instance)
     {

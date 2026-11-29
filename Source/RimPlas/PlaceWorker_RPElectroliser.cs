@@ -11,19 +11,17 @@ public class PlaceWorker_RPElectroliser : PlaceWorker
     public override AcceptanceReport AllowsPlacing(BuildableDef checkingDef, IntVec3 loc, Rot4 rot, Map map,
         Thing thingToIgnore = null, Thing thing = null)
     {
-        foreach (var item in CompPowerPlant_RPElectroliser.GroundCells(loc, rot))
+        if (CompPowerPlant_RPElectroliser.GroundCells(loc, rot).Any(item =>
+                !map.terrainGrid.TerrainAt(item).affordances.Contains(TerrainAffordanceDefOf.Medium)))
         {
-            if (!map.terrainGrid.TerrainAt(item).affordances.Contains(TerrainAffordanceDefOf.Medium))
-            {
-                return new AcceptanceReport(
-                    "TerrainCannotSupport_TerrainAffordance".Translate(checkingDef, TerrainAffordanceDefOf.Medium));
-            }
+            return new AcceptanceReport(
+                "TerrainCannotSupport_TerrainAffordance".Translate(checkingDef, TerrainAffordanceDefOf.Medium));
         }
 
         return WaterCellsPresent(loc, rot, map);
     }
 
-    private bool WaterCellsPresent(IntVec3 loc, Rot4 rot, Map map)
+    private static bool WaterCellsPresent(IntVec3 loc, Rot4 rot, Map map)
     {
         foreach (var item in CompPowerPlant_RPElectroliser.WaterUseCells(loc, rot))
         {
@@ -36,13 +34,13 @@ public class PlaceWorker_RPElectroliser : PlaceWorker
         return true;
     }
 
-    public override void DrawGhost(ThingDef def, IntVec3 loc, Rot4 rot, Color ghostCol, Thing thing = null)
+    public override void DrawGhost(ThingDef def, IntVec3 center, Rot4 rot, Color ghostCol, Thing thing = null)
     {
-        GenDraw.DrawFieldEdges(CompPowerPlant_RPElectroliser.GroundCells(loc, rot).ToList(), Color.white);
-        var color = WaterCellsPresent(loc, rot, Find.CurrentMap)
+        GenDraw.DrawFieldEdges(CompPowerPlant_RPElectroliser.GroundCells(center, rot).ToList(), Color.white);
+        var color = WaterCellsPresent(center, rot, Find.CurrentMap)
             ? Designator_Place.CanPlaceColor.ToOpaque()
             : Designator_Place.CannotPlaceColor.ToOpaque();
-        GenDraw.DrawFieldEdges(CompPowerPlant_RPElectroliser.WaterUseCells(loc, rot).ToList(), color);
+        GenDraw.DrawFieldEdges(CompPowerPlant_RPElectroliser.WaterUseCells(center, rot).ToList(), color);
     }
 
     public override IEnumerable<TerrainAffordanceDef> DisplayAffordances()

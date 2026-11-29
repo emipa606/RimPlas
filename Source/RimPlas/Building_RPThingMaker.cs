@@ -12,17 +12,27 @@ public class Building_RPThingMaker : Building
 {
     private static readonly string UITexPath = "Things/Building/Misc/RPThingMaker/UI/";
 
-    [NoTranslate] private readonly string debugTexPath = $"{UITexPath}RPThingMakerDebug_Icon";
-
-    private readonly float effeciencyFactor = 0.95f;
-
     [NoTranslate] private readonly string EndLimitPath = "Limit_icon";
 
     [NoTranslate] private readonly string FrontLimitPath = $"{UITexPath}StockLimits/RPThingMakerStock";
 
+    [NoTranslate] private readonly string debugTexPath = $"{UITexPath}RPThingMakerDebug_Icon";
+
+    private readonly float effeciencyFactor = 0.95f;
+
     [NoTranslate] private readonly string produceTexPath = $"{UITexPath}RPThingMakerProduce_Icon";
 
     [NoTranslate] private readonly string thingTexPath = $"{UITexPath}RPThingMaker_ThingIcon";
+
+    private ThingDef MakerThingDef;
+
+    private int NumProd;
+
+    private int ProdWorkTicks;
+
+    private int StockLimit;
+
+    private int TotalProdWorkTicks;
 
     private List<IntVec3> cachedAdjCellsCardinal;
 
@@ -30,19 +40,9 @@ public class Building_RPThingMaker : Building
 
     private bool isProducing;
 
-    private ThingDef MakerThingDef;
-
     private Sustainer makeSustainer;
 
-    private int NumProd;
-
     private CompPowerTrader powerComp;
-
-    private int ProdWorkTicks;
-
-    private int StockLimit;
-
-    private int TotalProdWorkTicks;
 
     private List<IntVec3> AdjCellsCardinalInBounds
     {
@@ -193,7 +193,7 @@ public class Building_RPThingMaker : Building
     }
 
 
-    private void makerEject(ThingDef t, int numProducts, List<Building> candidatesout, out int remaining)
+    private static void makerEject(ThingDef t, int numProducts, List<Building> candidatesout, out int remaining)
     {
         remaining = numProducts;
         if (candidatesout.Count <= 0)

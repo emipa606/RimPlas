@@ -90,7 +90,7 @@ public class RPCompPowerPlantWind : CompPowerPlant
                 var num2 = 0f;
                 for (var i = 0; i < windPathBlockedCells.Count; i++)
                 {
-                    num2 += cachedPowerOutput * 0.2f;
+                    num2 += cachedPowerOutput * PowerReductionPercentPerObstacle;
                 }
 
                 cachedPowerOutput -= num2;

@@ -34,11 +34,8 @@ public class CompSecurityReact : ThingComp
         HediffDef secHediffDef;
         if (SecHed != null)
         {
-            secHediffDef = DefDatabase<HediffDef>.GetNamed(SecHed, false);
-            if (secHediffDef == null)
-            {
-                secHediffDef = DefDatabase<HediffDef>.GetNamed(Globals.StunHed, false);
-            }
+            secHediffDef = DefDatabase<HediffDef>.GetNamed(SecHed, false) ??
+                           DefDatabase<HediffDef>.GetNamed(Globals.StunHed, false);
         }
         else
         {
@@ -74,12 +71,7 @@ public class CompSecurityReact : ThingComp
             }
 
             if (pawn.IsPrisoner &&
-                PrisonBreakUtility.IsPrisonBreaking(pawn))
-            {
-                return pawn;
-            }
-
-            if (pawn.IsColonist && pawn.InMentalState)
+                PrisonBreakUtility.IsPrisonBreaking(pawn) || pawn.IsColonist && pawn.InMentalState)
             {
                 return pawn;
             }

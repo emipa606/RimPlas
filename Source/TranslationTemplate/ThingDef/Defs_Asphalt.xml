@@ -4,4 +4,6 @@
   <RimPlas_Asphalt.label>Asphalt</RimPlas_Asphalt.label>
   <!-- EN: Construction material, normally made from aggregates and pitch, fast to work with. -->
   <RimPlas_Asphalt.description>Construction material, normally made from aggregates and pitch, fast to work with.</RimPlas_Asphalt.description>
+  <!-- EN: asphalt -->
+  <RimPlas_Asphalt.stuffProps.stuffAdjective>asphalt</RimPlas_Asphalt.stuffProps.stuffAdjective>
 </LanguageData>

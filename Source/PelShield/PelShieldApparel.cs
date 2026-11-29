@@ -319,7 +319,7 @@ public class PelShieldApparel : Apparel
         Graphics.DrawMesh(MeshPool.plane10, matrix, BubbleMat, 0);
     }
 
-    public override bool AllowVerbCast(Verb v)
+    public override bool AllowVerbCast(Verb verb)
     {
         return true;
     }

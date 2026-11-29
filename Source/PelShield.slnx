@@ -4,4 +4,69 @@
   </Configurations>
   <Project Path="PelShield/PelShield.csproj" />
   <Project Path="RimPlas/RimPlas.csproj" />
+  <Folder Name="/.github/">
+    <File Path="../.github/copilot-instructions.md" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/SoundDefs/">
+    <File Path="../1.7/Defs/SoundDefs/Sounds_RPThingMaker.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/Buildings/">
+    <File Path="../1.7/Defs/Buildings/Buildings_Graphene.xml" />
+    <File Path="../1.7/Defs/Buildings/Buildings_Lights.xml" />
+    <File Path="../1.7/Defs/Buildings/Buildings_RimPlas_Furniture.xml" />
+    <File Path="../1.7/Defs/Buildings/Buildings_RimPlas_Production.xml" />
+    <File Path="../1.7/Defs/Buildings/Buildings_RPHT_HospitalBed.xml" />
+    <File Path="../1.7/Defs/Buildings/Buildings_RPThingMaker.xml" />
+    <File Path="../1.7/Defs/Buildings/Buildings_SecurityDoor.xml" />
+    <File Path="../1.7/Defs/Buildings/Buildings_TSB.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Patches/">
+    <File Path="../1.7/Patches/Patch_CompCamo.xml" />
+    <File Path="../1.7/Patches/Patches_D9_Simple_Concrete.xml" />
+    <File Path="../1.7/Patches/Patches_Industrialisation.xml" />
+    <File Path="../1.7/Patches/Patches_N7DefsExpanded.xml" />
+    <File Path="../1.7/Patches/Patches_RFF_Concrete.xml" />
+    <File Path="../1.7/Patches/Patches_Rimatomics.xml" />
+    <File Path="../1.7/Patches/Patches_Rimica_Proximity.xml" />
+    <File Path="../1.7/Patches/Patches_RimPlas_DrugCabinet.xml" />
+    <File Path="../1.7/Patches/Patches_RPHT_HospitalBed.xml" />
+    <File Path="../1.7/Patches/Patches_RT_Fuse.xml" />
+    <File Path="../1.7/Patches/Patches_Vanilla.xml" />
+    <File Path="../1.7/Patches/Patches_VFE_PRD.xml" />
+    <File Path="../1.7/Patches/Patches_VGPVegGarden.xml" />
+    <File Path="../1.7/Patches/Patches_WD_Simple_Concrete.xml" />
+    <File Path="../1.7/Patches/Patches_Z_CE.xml" />
+  </Folder>
+  <Folder Name="/XML/Languages/English/Keyed/">
+    <File Path="../Languages/English/Keyed/LanguageData.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/Generic/">
+    <File Path="../1.7/Defs/Generic/WorkGivers_RimPlas.xml" />
+  </Folder>
+  <Folder Name="/XML/About/">
+    <File Path="../About/about.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/Items/">
+    <File Path="../1.7/Defs/Items/Defs_Asphalt.xml" />
+    <File Path="../1.7/Defs/Items/Defs_Carbo.xml" />
+    <File Path="../1.7/Defs/Items/Defs_NanoSuit.xml" />
+    <File Path="../1.7/Defs/Items/Defs_RimPlas_Components.xml" />
+    <File Path="../1.7/Defs/Items/Defs_RimPlas_MultiAnalyser.xml" />
+    <File Path="../1.7/Defs/Items/Defs_RimThermoPlas.xml" />
+    <File Path="../1.7/Defs/Items/ItemDefs_Rimica.xml" />
+    <File Path="../1.7/Defs/Items/ItemDefs_Rimoprene.xml" />
+    <File Path="../1.7/Defs/Items/ItemDefs_RimPlas_Synth.xml" />
+    <File Path="../1.7/Defs/Items/ItemDefs_RimPlas.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/Recipes/">
+    <File Path="../1.7/Defs/Recipes/Recipes_Carbo_Synth.xml" />
+    <File Path="../1.7/Defs/Recipes/Recipes_RimPlas_MechBreaker.xml" />
+    <File Path="../1.7/Defs/Recipes/Recipes_RimPlas_Synth.xml" />
+    <File Path="../1.7/Defs/Recipes/Recipes_RimPlas.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/Research/">
+    <File Path="../1.7/Defs/Research/ResearchProject_Carbo.xml" />
+    <File Path="../1.7/Defs/Research/ResearchProject_RimPlas.xml" />
+    <File Path="../1.7/Defs/Research/ResearchProject_Synth.xml" />
+  </Folder>
 </Solution>

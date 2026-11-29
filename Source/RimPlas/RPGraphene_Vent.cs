@@ -11,11 +11,11 @@ public class RPGraphene_Vent : Building_TempControl
     [NoTranslate]
     private readonly string commandTexture = "Things/Building/Temperature/RPGraphene_Vent/UI/RPGraphene_Vent";
 
-    private CompFlickable flickableComp;
-
     private bool InRangeATM = true;
 
     private bool UseFixed = true;
+
+    private CompFlickable flickableComp;
 
     public override Graphic Graphic => flickableComp.CurrentGraphic;
 
@@ -116,12 +116,12 @@ public class RPGraphene_Vent : Building_TempControl
         return stringBuilder.ToString();
     }
 
-    private bool VentIsWorking(Building b)
+    private static bool VentIsWorking(Building b)
     {
         return !b.IsBrokenDown();
     }
 
-    private void GetSafeTemps(bool Fixed, out float min, out float max)
+    private static void GetSafeTemps(bool Fixed, out float min, out float max)
     {
         min = -9999f;
         max = 9999f;
@@ -134,7 +134,7 @@ public class RPGraphene_Vent : Building_TempControl
         max = Controller.Settings.GVentMax;
     }
 
-    private bool RPGVentCheckTemps(Building b, FloatRange tempRange)
+    private static bool RPGVentCheckTemps(Building b, FloatRange tempRange)
     {
         for (var i = 0; i < 2; i++)
         {

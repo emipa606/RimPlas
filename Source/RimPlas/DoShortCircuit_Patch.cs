@@ -5,7 +5,7 @@ using Verse;
 namespace RimPlas;
 
 [HarmonyPatch(typeof(ShortCircuitUtility), "DoShortCircuit")]
-public class DoShortCircuit_Patch
+public static class DoShortCircuit_Patch
 {
     [HarmonyPrefix]
     [HarmonyPriority(800)]

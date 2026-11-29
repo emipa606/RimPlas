@@ -10,7 +10,7 @@ public class Building_Heal : Building
 {
     public CompBuildHeal HealComp => GetComp<CompBuildHeal>();
 
-    private int GetHashOffset(Thing t)
+    private static int GetHashOffset(Thing t)
     {
         var text = t.GetHashCode().ToString();
         return text[^1];

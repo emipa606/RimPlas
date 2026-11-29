@@ -1,8 +1,9 @@
+using System.Linq;
 using Verse;
 
 namespace RimPlas;
 
-internal class RPHediffEffecter
+internal static class RPHediffEffecter
 {
     internal static void HediffEffect(HediffDef hediffdef, float SeverityToApply, Pawn pawn, BodyPartRecord part)
     {
@@ -48,20 +49,16 @@ internal class RPHediffEffecter
     private static bool ImmuneTo(Pawn pawn, HediffDef def)
     {
         var hediffs = pawn.health.hediffSet.hediffs;
-        foreach (var hediff in hediffs)
+        foreach (var curStage in hediffs.Select(h => h.CurStage))
         {
-            var curStage = hediff.CurStage;
             if (curStage?.makeImmuneTo == null)
             {
                 continue;
             }
 
-            foreach (var hediffDef in curStage.makeImmuneTo)
+            if (curStage.makeImmuneTo.Any(hediffDef => hediffDef == def))
             {
-                if (hediffDef == def)
-                {
-                    return true;
-                }
+                return true;
             }
         }
 

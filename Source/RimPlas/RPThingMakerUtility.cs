@@ -4,7 +4,7 @@ using Verse;
 
 namespace RimPlas;
 
-public class RPThingMakerUtility
+public static class RPThingMakerUtility
 {
     public const string RCP_RPoly = "RimPoly";
 

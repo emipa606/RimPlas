@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <!-- Settings -->
   <RimPlas.Name>边缘塑胶</RimPlas.Name>
@@ -33,4 +33,5 @@
   <RPThingMaker.SelectStockLimit>选择库存限额</RPThingMaker.SelectStockLimit>
   <RPThingMaker.StockNoLimit>无限制</RPThingMaker.StockNoLimit>
   <RPThingMaker.SelNoThing>没有任何东西</RPThingMaker.SelNoThing>
+  <!-- RPThingMaker -->
 </LanguageData>

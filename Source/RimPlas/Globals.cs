@@ -1,3 +1,4 @@
+using System.Linq;
 using RimWorld;
 using Verse;
 using Verse.Sound;
@@ -45,20 +46,16 @@ internal static class Globals
     private static bool ImmuneTo(Pawn pawn, HediffDef def)
     {
         var hediffs = pawn.health.hediffSet.hediffs;
-        foreach (var hediff in hediffs)
+        foreach (var curStage in hediffs.Select(h => h.CurStage))
         {
-            var curStage = hediff.CurStage;
             if (curStage?.makeImmuneTo == null)
             {
                 continue;
             }
 
-            foreach (var hediffDef in curStage.makeImmuneTo)
+            if (curStage.makeImmuneTo.Any(hediff => hediff == def))
             {
-                if (hediffDef == def)
-                {
-                    return true;
-                }
+                return true;
             }
         }
 

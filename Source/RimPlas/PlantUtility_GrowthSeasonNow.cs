@@ -6,7 +6,7 @@ namespace RimPlas;
 
 [HarmonyPatch(typeof(PlantUtility), nameof(PlantUtility.GrowthSeasonNow), typeof(IntVec3), typeof(Map),
     typeof(ThingDef))]
-public class PlantUtility_GrowthSeasonNow
+public static class PlantUtility_GrowthSeasonNow
 {
     [HarmonyPriority(800)]
     public static bool Prefix(ref bool __result, IntVec3 c, Map map)

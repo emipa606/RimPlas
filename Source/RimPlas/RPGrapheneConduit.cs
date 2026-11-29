@@ -8,8 +8,6 @@ public class RPGrapheneConduit : Building
 
     private bool buried;
 
-    private Graphic buriedGraphic;
-
     public override Graphic Graphic
     {
         get
@@ -21,10 +19,10 @@ public class RPGrapheneConduit : Building
             }
             else
             {
-                buriedGraphic = GraphicDatabase.Get(buriedDef.graphicData.graphicClass,
+                field = GraphicDatabase.Get(buriedDef.graphicData.graphicClass,
                     buriedDef.graphicData.texPath, buriedDef.graphicData.shaderType.Shader,
                     buriedDef.graphicData.drawSize, DrawColor, DrawColorTwo);
-                defaultGraphic = buriedGraphic;
+                defaultGraphic = field;
             }
 
             return defaultGraphic;

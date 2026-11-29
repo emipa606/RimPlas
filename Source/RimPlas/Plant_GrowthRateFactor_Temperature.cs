@@ -6,7 +6,7 @@ namespace RimPlas;
 
 [HarmonyPatch(typeof(Plant), nameof(Plant.GrowthRateFactor_Temperature), MethodType.Getter)]
 [HarmonyPriority(800)]
-public class Plant_GrowthRateFactor_Temperature
+public static class Plant_GrowthRateFactor_Temperature
 {
     public static bool Prefix(ref Plant __instance, ref float __result)
     {

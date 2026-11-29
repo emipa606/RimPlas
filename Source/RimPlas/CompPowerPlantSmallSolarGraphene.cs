@@ -11,7 +11,7 @@ public class CompPowerPlantSmallSolarGraphene : CompPowerPlant
 
     private const float NightPower = 0f;
 
-    private static readonly Vector2 BarSize = new Vector2(1.15f, 0.07f);
+    private static readonly Vector2 BarSize = new(1.15f, 0.07f);
 
     private static readonly Material PowerPlantSolarBarFilledMat =
         SolidColorMaterials.SimpleSolidColorMaterial(new Color(0.5f, 0.475f, 0.1f));

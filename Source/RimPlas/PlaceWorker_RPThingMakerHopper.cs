@@ -6,7 +6,7 @@ namespace RimPlas;
 public class PlaceWorker_RPThingMakerHopper : PlaceWorker
 {
     public override AcceptanceReport AllowsPlacing(BuildableDef checkingDef, IntVec3 loc, Rot4 rot, Map map,
-        Thing thingToIgnore = null, Thing thingy = null)
+        Thing thingToIgnore = null, Thing thing = null)
     {
         for (var i = 0; i < 4; i++)
         {
@@ -17,13 +17,14 @@ public class PlaceWorker_RPThingMakerHopper : PlaceWorker
             }
 
             var thingList = c.GetThingList(map);
-            foreach (var thing in thingList)
+            if (thingList.Any(thingObject =>
+                    GenConstruct.BuiltDefOf(thingObject.def) is ThingDef
+                    {
+                        building: not null, defName: "RPThingMaker"
+                    } &&
+                    IsCorrectSide(thingObject, c)))
             {
-                if (GenConstruct.BuiltDefOf(thing.def) is ThingDef { building: not null, defName: "RPThingMaker" } &&
-                    IsCorrectSide(thing, c, rot))
-                {
-                    return true;
-                }
+                return true;
             }
         }
 
@@ -35,7 +36,7 @@ public class PlaceWorker_RPThingMakerHopper : PlaceWorker
         return GenAdj.CardinalDirections[i];
     }
 
-    public bool IsCorrectSide(Thing t, IntVec3 c, Rot4 rot)
+    private static bool IsCorrectSide(Thing t, IntVec3 c)
     {
         var tRot = t.Rotation;
         var tPos = t.Position;
